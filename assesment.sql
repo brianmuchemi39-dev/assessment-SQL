@@ -167,3 +167,23 @@ SELECT
 FROM users
 INNER JOIN posts
 ON users.user_id = posts.user_id;
+--Update user's full name
+UPDATE users
+SET full_name = 'Brian John'
+WHERE user_id = 1;
+
+
+-- Change post content
+UPDATE posts
+SET content = 'This is my updated post content.'
+WHERE post_id = 1;
+
+
+--  Delete a comment
+DELETE FROM comments
+WHERE comment_id = 1;
+
+
+--  Delete a post
+DELETE FROM posts
+WHERE post_id = 1;
