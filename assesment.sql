@@ -120,3 +120,50 @@ SELECT COUNT(*) AS total_posts FROM posts;
 --Display the total number of comments
 
 SELECT COUNT(*) AS total_comments FROM comments;
+
+-- Display each post alongside the username of the person who created it.
+
+SELECT posts.post_id, posts.content, users.username FROM posts INNER JOIN users
+ON posts.user_id = users.user_id;
+
+--Display each comment alongside the username
+
+SELECT comments.comment_id, comments.comment_text, users.username FROM comments
+INNER JOIN users ON comments.user_id = users.user_id;
+
+
+-- Comments with their posts
+SELECT
+    comments.comment_id,
+    comments.comment_text,
+    posts.content AS post_content
+FROM comments
+INNER JOIN posts
+ON comments.post_id = posts.post_id;
+
+-- All posts and their comments
+SELECT
+    posts.post_id,
+    posts.content,
+    comments.comment_text
+FROM posts
+LEFT JOIN comments
+ON posts.post_id = comments.post_id;
+
+-- Count likes for each post
+SELECT
+    posts.post_id,
+    posts.content,
+    COUNT(likes.like_id) AS total_likes
+FROM posts
+LEFT JOIN likes
+ON posts.post_id = likes.post_id
+GROUP BY posts.post_id, posts.content;
+
+-- Users and their posts
+SELECT
+    users.username,
+    posts.content
+FROM users
+INNER JOIN posts
+ON users.user_id = posts.user_id;
