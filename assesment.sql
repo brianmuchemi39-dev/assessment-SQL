@@ -104,3 +104,19 @@ SELECT * FROM posts WHERE user_id = 1;
 --all users whose usernames start with the letter a
 SELECT * FROM users WHERE username LIKE 'a%';
 
+--posts created after a specific date
+SELECT * FROM posts WHERE created_at > '2026-11-26';
+
+-- all posts in descending order of creation date
+SELECT * FROM posts ORDER BY created_at DESC;
+
+--the total number of registered users.
+SELECT COUNT(*) AS total_users FROM users;
+
+--Display the total number of posts
+
+SELECT COUNT(*) AS total_posts FROM posts;
+
+--Display the total number of comments
+
+SELECT COUNT(*) AS total_comments FROM comments;
