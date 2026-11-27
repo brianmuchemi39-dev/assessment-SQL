@@ -187,3 +187,70 @@ WHERE comment_id = 1;
 --  Delete a post
 DELETE FROM posts
 WHERE post_id = 1;
+
+--  Add bio column
+ALTER TABLE users
+ADD COLUMN bio TEXT;
+
+
+--  Add profile picture column
+ALTER TABLE users
+ADD COLUMN profile_picture VARCHAR(255);
+
+
+--  Increase username length
+ALTER TABLE users
+ALTER COLUMN username TYPE VARCHAR(100);
+
+
+--  Create index on user_id
+CREATE INDEX idx_posts_user_id
+ON posts(user_id);
+
+--  Count posts per user
+SELECT
+    users.username,
+    COUNT(posts.post_id) AS total_posts
+FROM users
+LEFT JOIN posts
+ON users.user_id = posts.user_id
+GROUP BY users.user_id, users.username;
+
+
+--  Display five most liked posts
+SELECT
+    posts.content,
+    users.username,
+    COUNT(likes.like_id) AS total_likes
+FROM posts
+INNER JOIN users
+ON posts.user_id = users.user_id
+INNER JOIN likes
+ON posts.post_id = likes.post_id
+GROUP BY posts.post_id, posts.content, users.username
+ORDER BY total_likes DESC
+LIMIT 5;
+
+
+--  Find users without posts
+SELECT
+    users.user_id,
+    users.username
+FROM users
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM posts
+    WHERE posts.user_id = users.user_id
+);
+
+
+--  Display posts with comments
+SELECT
+    users.username,
+    posts.content,
+    comments.comment_text
+FROM posts
+INNER JOIN users
+ON posts.user_id = users.user_id
+INNER JOIN comments
+ON posts.post_id = comments
